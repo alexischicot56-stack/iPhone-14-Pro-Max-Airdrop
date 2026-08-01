@@ -1,0 +1,201 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: #e0e0e0;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  display: flex;
+}
+
+.iphone {
+  background: black;
+  width: 300px;
+  height: 635px;
+  border-radius: 55px;
+  padding: 6px;
+  border: 4px solid #403E3D;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.screen {
+  background: url("https://media.idownloadblog.com/wp-content/uploads/2026/06/iOS-27-wallpaper-Gold.jpg") center/cover;
+  width: 100%;
+  height: 100%;
+  border-radius: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dynamic Island */
+.dynamic-island {
+  background: black;
+  width: 110px;
+  height: 35px;
+  border-radius: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  position: absolute;
+  top: 12px;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  color: white;
+  z-index: 100;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 6px 12px;
+}
+
+/* Dynamic Island agrandie */
+.dynamic-island.expanded {
+  width: 260px;
+  height: 290px;
+  border-radius: 35px;
+  padding: 14px;
+}
+
+.island-collapsed {
+  height: 100%;
+  width: 100%;
+}
+
+.dynamic-island.expanded .island-collapsed {
+  display: none;
+}
+
+.island-content {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+
+.dynamic-island.expanded .island-content {
+  display: flex;
+}
+
+.island-content h3 {
+  font-size: 14px;
+  text-align: center;
+  color: #0b84fe;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+}
+
+.form-group input[type="text"], #targetCodeInput {
+  background: #1c1c1e;
+  border: 1px solid #333;
+  color: white;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  outline: none;
+}
+
+.mode-selector {
+  display: flex;
+  gap: 6px;
+}
+
+.mode-selector button {
+  flex: 1;
+  background: #1c1c1e;
+  border: none;
+  color: #8e8e93;
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.mode-selector button.active {
+  background: #0b84fe;
+  color: white;
+}
+
+.section-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.status-text {
+  text-align: center;
+  color: #34c759;
+  font-size: 11px;
+}
+
+.code-box {
+  background: #1c1c1e;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid #333;
+}
+
+.code-box strong {
+  font-size: 18px;
+  color: #0b84fe;
+  letter-spacing: 2px;
+}
+
+#fileInput {
+  font-size: 10px;
+  color: #aaa;
+}
+
+#btnSendFile, #btnAccept, #btnRefuse {
+  background: #0b84fe;
+  color: white;
+  border: none;
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+#btnSendFile:disabled {
+  background: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+
+#btnRefuse {
+  background: #ff3b30;
+}
+
+.transfer-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.transfer-actions button {
+  flex: 1;
+}
+
+#incomingTransfer {
+  background: #1c1c1e;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #3a3a3c;
+  font-size: 11px;
+}

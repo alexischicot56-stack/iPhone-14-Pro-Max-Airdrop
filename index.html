@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPhone 14 Pro Max - AirDrop WebRTC</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- PeerJS pour le transfert réel P2P (Sans clé API) -->
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <div class="iphone">
+    <div class="screen">
+      <div class="power-btn"></div>
+      
+      <!-- Dynamic Island -->
+      <div class="dynamic-island" id="dynamicIsland">
+        <div class="island-collapsed"></div>
+        
+        <div class="island-content">
+          <h3>AirDrop</h3>
+          
+          <div class="form-group">
+            <label for="userName">Mon Nom :</label>
+            <input type="text" id="userName" placeholder="Votre nom..." value="Mon iPhone">
+          </div>
+
+          <div class="form-group">
+            <label>Mode :</label>
+            <div class="mode-selector">
+              <button id="btnRecevoir" class="active">Recevoir</button>
+              <button id="btnEnvoyer">Envoyer</button>
+            </div>
+          </div>
+
+          <!-- Section Recevoir -->
+          <div id="sectionRecevoir" class="section-mode">
+            <p class="status-text">📡 Mode Réception Actif</p>
+            <div class="code-box">
+              <span>Code AirDrop :</span>
+              <strong id="myCode">Connexion...</strong>
+            </div>
+          </div>
+
+          <!-- Section Envoyer -->
+          <div id="sectionEnvoyer" class="section-mode hidden">
+            <input type="text" id="targetCodeInput" maxlength="4" placeholder="Code à 4 chiffres du destinataire">
+            <input type="file" id="fileInput">
+            <button id="btnSendFile" disabled>Envoyer le fichier</button>
+          </div>
+
+          <!-- Popup de Réception de Fichier -->
+          <div id="incomingTransfer" class="hidden">
+            <p id="transferInfo"></p>
+            <div class="transfer-actions">
+              <button id="btnAccept">Accepter</button>
+              <button id="btnRefuse">Refuser</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
